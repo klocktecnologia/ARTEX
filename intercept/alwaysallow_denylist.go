@@ -29,6 +29,8 @@ var alwaysAllowDenylist = func() map[string]bool {
 			"mvn gradle dotnet apt apt-get dpkg dnf yum rpm pacman apk brew snap flatpak",
 		// version control and build generators: run hooks, aliases and script files
 		"git cmake ctest cpack",
+		// tools whose flags run code chosen by the caller: a prefix covers every flag
+		"sqlmap sqlite nmap",
 		// orchestration: run images, playbooks and plans
 		"docker docker-compose podman nerdctl kubectl helm ansible ansible-playbook terraform pulumi vagrant",
 		// destructive
