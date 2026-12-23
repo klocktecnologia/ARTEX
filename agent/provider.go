@@ -460,6 +460,8 @@ func (c Config) NewProvider() (llm.Provider, error) {
 		client.Transport = qt
 		client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	}
+	// Outside quotaAwareTransport, so the recorded request is the one sent.
+	client.Transport = conversationCacheTransport{base: client.Transport}
 	lc := llm.Config{
 		Format:     wireFormat,
 		BaseURL:    baseURL,
